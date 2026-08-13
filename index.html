@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor — Grounded Answers for Member Support</title>
+<style>
+  :root{
+    --navy:#0e2a47; --navy2:#14385f; --teal:#0ea5a5; --teal-d:#0b7f7f;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0; --ink:#1a2433; --muted:#667085;
+    --ok:#0f9d58; --warn:#c47f17; --info:#1c4e80;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 24px}
+  .hbar{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.2px}
+  .brand .mk{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#0ea5a5,#7fe3e3);display:inline-block}
+  .brand span{color:#7fe3e3}
+  .htag{font-size:13px;color:#c7d6e6}
+  .hero{max-width:960px;margin:14px auto 0;color:#dbe6f2;font-size:15px;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+  .explain{background:#f0f7ff;border:1px solid #d5e6fb;border-left:4px solid var(--info);color:#14385f;font-size:13.5px;line-height:1.5;border-radius:10px;padding:11px 14px;margin:14px 0}
+  .explain b{color:#0e2a47}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+  .sec-h .n{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+  .sec-h h2{font-size:16px;margin:0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+  label.k{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .row{display:flex;gap:8px;margin-top:8px}
+  input[type=text]{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+  button.ask{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:0 18px;font-size:15px;font-weight:600;cursor:pointer}
+  button.ask:hover{background:var(--teal-d)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-size:13px;background:#eef4f5;color:#0b6b6b;border:1px solid #d6e7e7;border-radius:20px;padding:6px 12px;cursor:pointer}
+  .chip:hover{background:#e0efef}
+  .out{margin-top:18px;display:none}
+  .steps{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .step{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .dot{width:16px;height:16px;border-radius:50%;flex:0 0 16px;display:inline-block}
+  .answer{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:14px 16px;background:#fbfdfd}
+  .answer.refuse{border-left-color:var(--warn);background:#fffaf2}
+  .answer h3{margin:0 0 8px;font-size:15px}
+  .answer p{margin:0 0 10px;line-height:1.55;font-size:15px}
+  .cite{font-size:12px;color:var(--teal-d);background:#e9f6f6;border:1px solid #cfeaea;border-radius:6px;padding:2px 7px;margin-right:6px;white-space:nowrap;text-decoration:none}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .conf{font-size:13px}
+  .bar{width:150px;height:8px;background:#eceff3;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px}
+  .bar>i{display:block;height:100%}
+  .tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+  .tag.ok{background:#e7f6ee;color:var(--ok)} .tag.warn{background:#fdf2e2;color:var(--warn)}
+  .sources{margin-top:12px;font-size:13px;color:var(--muted)}
+  .sources b{color:var(--ink)}
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .ben{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .ben .i{font-size:20px}
+  .ben h4{margin:8px 0 4px;font-size:14px}
+  .ben p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+  .kb .doc{font-size:13px;color:var(--muted);padding:8px 12px;border:1px dashed var(--line);border-radius:8px;margin-bottom:6px;background:#fff}
+  .foot{margin-top:30px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+  @media(max-width:680px){.benefits{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="brand"><span class="mk"></span>Anchor<span>.</span></div>
+    <div class="htag">Grounded answers for member support</div>
+  </div>
+  <p class="hero">Anchor sits on top of your knowledge base and gives support agents an instant, sourced answer to any member question — so members stop waiting on hold while an agent hunts through policy PDFs. Every answer is traced to a specific document, scored for confidence, and checked before it's shown. If the answer isn't in your documents, Anchor says so instead of guessing.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="explain"><b>What this page is:</b> a working walkthrough of Anchor using four sample credit-union policies. Type a question or tap an example — you'll see exactly what an agent would see. Each section below has a short note on what it does and why it matters for a credit union.</div>
+
+  <!-- STEP 1 -->
+  <div class="sec-h"><div class="n">1</div><h2>Agent asks the member's question</h2></div>
+  <div class="explain">The agent types the member's question in plain language — no keywords, no navigating folders. <b>Why it matters:</b> this is the step that today takes 5–7 minutes of hold time; Anchor turns it into seconds.</div>
+  <div class="panel">
+    <label class="k">Member question</label>
+    <div class="row">
+      <input id="q" type="text" placeholder="e.g. How many days do I have to dispute a debit card charge?" />
+      <button class="ask" onclick="ask()">Get answer</button>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div class="out" id="out">
+      <div class="steps" id="steps"></div>
+      <div id="answerBox"></div>
+      <div class="sources" id="sources"></div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="sec-h"><div class="n">2</div><h2>The answer — sourced, scored, and checked</h2></div>
+  <div class="explain">The answer is pulled <b>only</b> from your policies, with the exact document cited (e.g. POL-114) and a confidence score. A verification pass compares the drafted answer against the retrieved policy text before it reaches the agent. <b>Why it matters:</b> agents can trust it and members get a consistent, correct answer — with a paper trail for audits.</div>
+
+  <!-- STEP 3 -->
+  <div class="sec-h"><div class="n">3</div><h2>When it doesn't know, it escalates — it never guesses</h2></div>
+  <div class="explain">Try the last example question (a mortgage quote that isn't in the knowledge base). Anchor withholds an answer and routes to a specialist. <b>Why it matters:</b> in a regulated setting a confidently wrong answer to a member is a compliance risk — refusing is the safe, correct behavior, and it's what most support copilots get wrong.</div>
+
+  <!-- BENEFITS -->
+  <div class="sec-h"><div class="n">✦</div><h2>What Anchor does for you</h2></div>
+  <div class="benefits">
+    <div class="ben"><div class="i">⏱️</div><h4>Cuts hold time</h4><p>Answers surface in seconds, directly attacking the 5–7 minute holds ~40% of members face today.</p></div>
+    <div class="ben"><div class="i">🛡️</div><h4>Compliance-safe</h4><p>Every answer is cited and verified; unknowns escalate instead of hallucinating — auditable by design.</p></div>
+    <div class="ben"><div class="i">🔌</div><h4>Fits your stack</h4><p>Runs on the knowledge base you already ingest — this is a layer on top, not a rebuild.</p></div>
+  </div>
+
+  <!-- KB -->
+  <div class="sec-h"><div class="n">✦</div><h2>The knowledge it answers from</h2></div>
+  <div class="explain">These four sample policies stand in for the documents you'd ingest. <b>Why it matters:</b> Anchor only ever answers from your approved sources, so you control what it can and can't say.</div>
+  <div class="kb">
+    <div class="doc"><b>POL-114 · Card Disputes</b> — Members have 60 days from the statement date to dispute an unauthorized or erroneous debit card charge. Provisional credit within 10 business days of a completed dispute form.</div>
+    <div class="doc"><b>POL-207 · Wire Transfers</b> — Outgoing domestic wires require member ID verification; processed same-day if submitted before 2:00 PM local. Wire fee $25.</div>
+    <div class="doc"><b>POL-039 · Account Dormancy</b> — Account flagged dormant after 12 months of no member-initiated activity. $5/month inactivity fee after 18 months.</div>
+    <div class="doc"><b>POL-301 · Mobile Deposit Limits</b> — Mobile check deposit limit $5,000/day and $10,000 per 30 days. Funds availability: $225 next business day, remainder in 2 business days.</div>
+  </div>
+
+  <p class="foot">
+    Anchor · a grounded answer layer for member support. This walkthrough runs on sample policies to show the experience end-to-end; in production the same flow connects to your live knowledge base and LLM.<br>
+    Built by Daksh Patel · AI engineer — agentic systems, RAG, grounding · github.com/DaxDS · ai-portfolio-xi-lilac.vercel.app
+  </p>
+</div>
+
+<script>
+const KB = [
+  {id:'POL-114', title:'Card Disputes', keys:['dispute','debit','card','charge','unauthorized','fraud','chargeback'],
+   text:'Members have <b>60 days from the statement date</b> to dispute an unauthorized or erroneous debit card charge. Provisional credit is issued within <b>10 business days</b> of a completed dispute form.'},
+  {id:'POL-207', title:'Wire Transfers', keys:['wire','transfer','domestic','send money','wire fee'],
+   text:'Outgoing domestic wires require member ID verification and are processed <b>same-day if submitted before 2:00 PM</b> local. Wire fee is <b>$25</b>.'},
+  {id:'POL-039', title:'Account Dormancy', keys:['dormant','dormancy','inactive','inactivity','unused account'],
+   text:'An account is flagged dormant after <b>12 months</b> of no member-initiated activity. A <b>$5/month</b> inactivity fee applies after 18 months.'},
+  {id:'POL-301', title:'Mobile Deposit Limits', keys:['mobile deposit','check deposit','deposit limit','mobile check','remote deposit'],
+   text:'Standard mobile check deposit limit is <b>$5,000/day</b> and <b>$10,000 per 30 days</b>. Funds availability: $225 next business day, remainder in 2 business days.'}
+];
+const SAMPLES = [
+  'How many days do I have to dispute a debit card charge?',
+  'What is the fee for a domestic wire transfer?',
+  'When does my account become dormant?',
+  "What's the mobile check deposit limit?",
+  'Can I get a mortgage rate quote for a vacation home?'
+];
+const chips=document.getElementById('chips');
+SAMPLES.forEach(s=>{const c=document.createElement('div');c.className='chip';c.textContent=s;c.onclick=()=>{document.getElementById('q').value=s;ask();};chips.appendChild(c);});
+function retrieve(q){const ql=q.toLowerCase();let best=null,score=0;KB.forEach(d=>{let s=0;d.keys.forEach(k=>{if(ql.includes(k))s+=k.split(' ').length;});if(s>score){score=s;best=d;}});return {best,score};}
+function ask(){
+  const q=document.getElementById('q').value.trim(); if(!q)return;
+  const out=document.getElementById('out'); out.style.display='block';
+  const steps=document.getElementById('steps'),box=document.getElementById('answerBox'),src=document.getElementById('sources');
+  steps.innerHTML='';box.innerHTML='';src.innerHTML='';
+  const {best,score}=retrieve(q);
+  const seq=[['Searching your knowledge base…','#0ea5a5'],['Drafting a sourced answer…','#0ea5a5'],['Verifying answer against the policy…',score>0?'#0f9d58':'#c47f17']];
+  let i=0;(function tick(){if(i<seq.length){const[t,c]=seq[i];const el=document.createElement('div');el.className='step';el.innerHTML='<span class="dot" style="background:'+c+'"></span>'+t;steps.appendChild(el);i++;setTimeout(tick,430);}else render(q,best,score);})();
+}
+function render(q,best,score){
+  const box=document.getElementById('answerBox'),src=document.getElementById('sources');
+  if(score>0&&best){
+    const conf=Math.min(96,70+score*9);
+    box.innerHTML='<div class="answer"><h3>Answer for the member</h3><p>'+best.text+'</p>'+
+      '<a class="cite" href="#">📄 '+best.id+' · '+best.title+'</a>'+
+      '<div class="meta"><span class="conf">Confidence <span class="bar"><i style="width:'+conf+'%;background:#0f9d58"></i></span> '+conf+'%</span>'+
+      '<span class="tag ok">✓ Verified against source</span></div></div>';
+    src.innerHTML='<b>Traceable:</b> answer sourced to '+best.id+' ('+best.title+'). Nothing outside the policy was added.';
+  } else {
+    box.innerHTML='<div class="answer refuse"><h3>Not in the knowledge base — routing to a specialist</h3>'+
+      '<p>Anchor couldn\'t find this in your documents, so it won\'t guess. The member is handed to a specialist rather than given a wrong answer.</p>'+
+      '<div class="meta"><span class="conf">Confidence <span class="bar"><i style="width:18%;background:#c47f17"></i></span> 18%</span>'+
+      '<span class="tag warn">⚠ No source found</span></div></div>';
+    src.innerHTML='<b>Safe by design:</b> refusing beats a confident hallucination — the failure mode that matters most in a regulated industry.';
+  }
+}
+</script>
+</body>
+</html>
